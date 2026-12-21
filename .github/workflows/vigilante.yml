@@ -1,0 +1,76 @@
+name: Vigilante WhatsApp
+
+# Por qué una corrida larga y no un cron cada 2 minutos
+# -----------------------------------------------------
+# El cron de GitHub no es de fiar: en el monitor de PPDG (repo monitor-plataformas) se midió que con `*/10` llegaron
+# 2 de 30 corridas. Los disparos programados se descartan en silencio. Así que cada arranque vigila casi seis horas
+# revisando cada 2 minutos; con que entre UN disparo, la vigilancia queda continua. Se piden dos por hora (minutos 7 y
+# 37, porque en :00 y :30 se amontona medio GitHub) para tener muchas oportunidades de que alguno entre.
+#
+# A diferencia del monitor, aquí NO se corta la corrida vieja (cancel-in-progress: false): cortarla a la mitad podría
+# dejar una bienvenida o unos datos de pago a medio mandar. El arranque nuevo espera formado y entra cuando la vieja
+# termina. El límite de GitHub para un job son 6 horas, de ahí el 5h40 del bucle.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "Qué hacer en esta corrida"
+        type: choice
+        default: revision
+        options:
+          - revision     # vigilancia normal, casi seis horas, actuando
+          - simulacion   # una sola revisión: dice qué haría, no manda nada
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vigilante-${{ github.event.inputs.modo || 'revision' }}
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GHL_API_KEY: ${{ secrets.GHL_API_KEY }}
+      GHL_LOCATION_ID: ${{ secrets.GHL_LOCATION_ID }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - run: pip install --quiet requests
+
+      - name: Simulación
+        if: github.event.inputs.modo == 'simulacion'
+        run: python3 vigilante.py
+
+      - name: Vigilar
+        if: github.event_name == 'schedule' || github.event.inputs.modo == 'revision'
+        run: |
+          set -u
+          git config user.name  "vigilante-whatsapp"
+          git config user.email "vigilante@users.noreply.github.com"
+          fin=$(( $(date +%s) + 340*60 ))
+          while : ; do
+            inicio=$(date +%s)
+            python3 vigilante.py --enviar || true
+
+            # El estado (solo huellas) cambia únicamente cuando se atendió a alguien. Se guarda en el momento: si la
+            # corrida se corta, la siguiente sabe a quién ya se le mandó.
+            git add estado/ 2>/dev/null || true
+            if ! git diff --staged --quiet ; then
+              git commit -q -m "vigilante: $(date -u '+%Y-%m-%d %H:%M UTC')"
+              git pull -q --rebase --autostash origin ${{ github.ref_name }} || true
+              git push -q origin HEAD:${{ github.ref_name }} || true
+            fi
+
+            [ "$(date +%s)" -ge "$fin" ] && break
+            espera=$(( 120 - ($(date +%s) - inicio) ))
+            [ "$espera" -gt 0 ] && sleep "$espera"
+          done
