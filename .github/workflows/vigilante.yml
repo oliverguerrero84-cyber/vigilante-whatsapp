@@ -59,6 +59,9 @@ jobs:
           fin=$(( $(date +%s) + 340*60 ))
           while : ; do
             inicio=$(date +%s)
+            # Trae lo último del repo en cada vuelta: un arreglo a vigilante.py o config.json entra en máximo 2 minutos,
+            # sin tener que cortar la corrida.
+            git pull -q --rebase --autostash origin ${{ github.ref_name }} || true
             python3 vigilante.py --enviar || true
 
             # El estado (solo huellas) cambia únicamente cuando se atendió a alguien. Se guarda en el momento: si la

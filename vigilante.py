@@ -81,10 +81,37 @@ def fecha(m):
     return datetime.datetime.fromisoformat(m["dateAdded"].replace("Z", "+00:00"))
 
 
+def valores(cache={}):
+    if not cache:
+        cache.update({x["name"]: x["value"] for x in
+                      requests.get(f"{B}/locations/{LOC}/customValues", headers=H7, timeout=30).json()["customValues"]})
+    return cache
+
+
+def sin_espacios(t):
+    return re.sub(r"[\s-]", "", t or "")
+
+
+def tiene_bienvenida(salientes):
+    """Candado (21 dic 2026): cualquier mensaje que haya mandado un flujo de GHL cuenta como bienvenida, diga lo que
+    diga. Así, si cambian los textos de PR01 en GHL y nadie actualiza config.json, el vigilante no manda una segunda
+    bienvenida a cada prospecto. Las respuestas del bot de IA llegan con source «api» y no cuentan."""
+    return any(m.get("source") == "workflow" for m in salientes) or any(
+        marca in (m.get("body") or "") for m in salientes for marca in CFG["marcas_bienvenida"])
+
+
+def datos_ya_enviados(salientes):
+    """Candado (21 dic 2026): si en lo que salió aparece la CLABE o el número de tarjeta (de los custom values), ya se
+    mandaron, aunque PR02 tenga otros textos. Los números nunca se escriben en el registro."""
+    cuentas = [sin_espacios(valores().get(k)) for k in ("pago_transferencia_clabe", "pago_deposito_cuenta")]
+    cuentas = [c for c in cuentas if len(c) >= 10]
+    return any(c in sin_espacios(m.get("body")) for m in salientes for c in cuentas) or any(
+        marca in (m.get("body") or "") for m in salientes for marca in CFG["marcas_datos"])
+
+
 def llenar(textos):
     """Pone los custom values de GHL en los textos. El resultado nunca se escribe en el registro."""
-    v = {x["name"]: x["value"] for x in
-         requests.get(f"{B}/locations/{LOC}/customValues", headers=H7, timeout=30).json()["customValues"]}
+    v = valores()
     salida = []
     for t in textos:
         t = re.sub(r"\{\{\s*custom_values\.(\w+)\s*\}\}", lambda m: v[m.group(1)], t)
@@ -122,7 +149,7 @@ def revisar_datos(cid, ms, estado, ahora, ref):
         return
     # Lo que salió después de la frase, o hasta 1 min antes (por si GHL registra los datos unos segundos antes).
     despues = [x for x in ms if x.get("direction") == "outbound" and (fecha(x) - fecha(m)).total_seconds() > -60]
-    if any(marca in (x.get("body") or "") for x in despues for marca in CFG["marcas_datos"]):
+    if datos_ya_enviados(despues):
         return
     pedido = next((x.get("body") or "" for x in ms[i + 1:] if x.get("direction") == "inbound"), "")
     pedido = pedido.split("\n\n📢")[0].lower()
@@ -165,7 +192,7 @@ def revisar(c, estado, ahora):
     primero = ms[-1].get("body") or ""
     es_yunduh = "lead-yunduh" in (c.get("tags") or []) or any(p in primero.lower() for p in CFG["palabras_yunduh"])
     desde_primero = (ahora - fecha(ms[-1])).total_seconds() / 60
-    ya_bienvenida = any(marca in (m.get("body") or "") for m in salientes for marca in CFG["marcas_bienvenida"])
+    ya_bienvenida = tiene_bienvenida(salientes)
 
     # Lead nuevo (toda su plática cabe en la ventana y empezó él) sin bienvenida, aunque el bot ya le haya contestado:
     # cuando GHL se atrasa, el bot responde a su 2.º mensaje y PR01 llega una hora después.
