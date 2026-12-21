@@ -1,0 +1,101 @@
+{
+ "nota": "Generado con exportar_vigilante.py del repo privado lo-hice-yo. No editar a mano.",
+ "pr01_prefijo": "PR01",
+ "pr02_prefijo": "PR02",
+ "pr28_prefijo": "PR28",
+ "avisar_a": [
+  "mE1cfDMwFVSocJJpY7v8",
+  "hSZ0tn9hGrP8cAjiGuCc"
+ ],
+ "no_tocar_etiquetas": [
+  "no-molestar",
+  "escalar-humano",
+  "equipo-interno"
+ ],
+ "pipeline": "kFllCkXV5jwfRXgwkVMD",
+ "etapa_info": "bb96a649-a9ec-4fe2-a16b-620f748144ec",
+ "etapa_pago": "90b1b87d-af8a-4f83-a459-30b41330a653",
+ "bienvenida_galletas": [
+  [
+   "¡Hola! 👋 Te atendemos de *Sazón de Origen*. Te dejamos un saludito de Doña Coco 👵💛",
+   "https://files.leadconnectorhq.com/file/6b20a6e908b5b4cd19873aa3/dona-coco-saludo-v2.mp4"
+  ],
+  [
+   "📘 Te contamos: es el *recetario digital en PDF* de Doña Coco con *50 recetas de galletas estilo New York*: gorditas, suavecitas por dentro y crujientes por fuera, paso a paso y con gramos exactos. Te llega aquí mismo por WhatsApp.\n\n🎁 *Y de regalo te llevas:*\n• Roles de canela\n• Postres saludables\n• Bolis gourmet\n• Calculadora de costos (en tu celular o compu) + guía para ponerle precio y vender\n• Plan para ganar $1,500 extra por semana con galletas de regalo\n\n💰 Precio normal ~$450~, hoy todo por *{{custom_values.pack_precio}} pesos*.",
+   null
+  ],
+  [
+   "Así vienen por dentro 📖",
+   "https://files.leadconnectorhq.com/file/6b1edaee91afa834352899a2/muestra-galletas-v3.jpg"
+  ],
+  [
+   "¿Cómo obtener tu recetario? 🍪\n\n1️⃣ Pagas *{{custom_values.pack_precio}}* por transferencia o en efectivo en OXXO\n2️⃣ Nos mandas aquí la foto de tu comprobante\n3️⃣ Te llega al instante por aquí mismo 📲\n\n👉 *¿Qué método de pago prefieres?*\n🏦 Transferencia\n🏪 Efectivo en OXXO",
+   null
+  ]
+ ],
+ "bienvenida_roles": [
+  [
+   "¡Hola! 👋 Te atendemos de *Sazón de Origen* 😊\n\n📘 Te contamos: es el *recetario digital en PDF* de *roles de canela* de Doña Coco: la masa base que queda esponjosa, más de 20 variaciones y 5 glaseados, paso a paso. Te llega aquí mismo por WhatsApp.\n\n🎁 *Y de regalo te llevas:*\n• 50 galletas estilo New York\n• Postres saludables\n• Bolis gourmet\n• Calculadora de costos (en tu celular o compu) + guía para ponerle precio y vender\n• Plan para ganar $1,500 extra por semana con galletas de regalo\n\n💰 Precio normal ~$450~, hoy todo por *{{custom_values.pack_precio}} pesos*.",
+   null
+  ],
+  [
+   "Así vienen por dentro 📖",
+   "https://files.leadconnectorhq.com/file/6b0e5d35927691569ce3e467/muestra-roles.jpg"
+  ],
+  [
+   "¿Cómo obtener tu recetario? 🍪\n\n1️⃣ Pagas *{{custom_values.pack_precio}}* por transferencia o en efectivo en OXXO\n2️⃣ Nos mandas aquí la foto de tu comprobante\n3️⃣ Te llega al instante por aquí mismo 📲\n\n👉 *¿Qué método de pago prefieres?*\n🏦 Transferencia\n🏪 Efectivo en OXXO",
+   null
+  ]
+ ],
+ "marcas_bienvenida": [
+  "Te atendemos de *Sazón de Origen*",
+  "Te contamos: es el *recetario",
+  "Cómo obtener tu recetario",
+  "Gracias por escribirnos",
+  "¡Hola! 👋 Te atendemos de *Sazó"
+ ],
+ "palabras_yunduh": [
+  "yunduh",
+  "ritual"
+ ],
+ "frases_datos": [
+  "Te compartimos los datos",
+  "Te comparto los datos"
+ ],
+ "marcas_datos": [
+  "*Por transferencia:*",
+  "*En efectivo en OXXO:*",
+  "O por *transferencia*",
+  "en efectivo en *OXXO*"
+ ],
+ "palabras_oxxo": [
+  "oxxo",
+  "efectivo",
+  "deposit",
+  "depósit",
+  "farmacia"
+ ],
+ "palabras_transferencia": [
+  "transfer",
+  "trasfer",
+  "spei",
+  "clabe"
+ ],
+ "pago_oxxo": [
+  "🏪 *En efectivo en OXXO:* dile al cajero que quieres hacer un depósito a esta tarjeta y paga en efectivo.\n\nBanco: {{custom_values.pago_deposito_banco}}\nTitular: {{custom_values.pago_titular}}\nTarjeta 👇",
+  "{{custom_values.pago_deposito_cuenta}}",
+  "El total es de *{{custom_values.pack_precio}} pesos*. Cuando pagues, mándanos aquí la foto de tu comprobante ✅ En un instante te llega tu pack 📲\n\nSi prefieres pagar por transferencia, escríbenos *transferencia* y te pasamos esos datos."
+ ],
+ "pago_transferencia": [
+  "🏦 *Por transferencia:*\n\nBanco: {{custom_values.pago_transferencia_banco}}\nTitular: {{custom_values.pago_titular}}\nCLABE 👇",
+  "{{custom_values.pago_transferencia_clabe}}",
+  "El total es de *{{custom_values.pack_precio}} pesos*. Cuando pagues, mándanos aquí la foto de tu comprobante ✅ En un instante te llega tu pack 📲\n\nSi prefieres pagar en efectivo en OXXO, escríbenos *OXXO* y te pasamos esos datos."
+ ],
+ "pago_los_dos": [
+  "🏦 *Por transferencia:*\n\nBanco: {{custom_values.pago_transferencia_banco}}\nTitular: {{custom_values.pago_titular}}\nCLABE 👇",
+  "{{custom_values.pago_transferencia_clabe}}",
+  "🏪 *En efectivo en OXXO:* dile al cajero que quieres hacer un depósito a esta tarjeta y paga en efectivo.\n\nBanco: {{custom_values.pago_deposito_banco}}\nTitular: {{custom_values.pago_titular}}\nTarjeta 👇",
+  "{{custom_values.pago_deposito_cuenta}}",
+  "El total es de *{{custom_values.pack_precio}} pesos*. Cuando pagues, mándanos aquí la foto de tu comprobante ✅ En un instante te llega tu pack 📲"
+ ]
+}
