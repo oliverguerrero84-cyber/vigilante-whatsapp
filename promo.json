@@ -1,6 +1,6 @@
 {
  "nota": "Promo de Navidad del Pack de Repostería. activa=false la apaga en máximo 2 minutos.",
- "activa": false,
+ "activa": true,
  "etiqueta_lista": "promo-navidad-lista",
  "etiqueta_precio": "promo-navidad-39",
  "precio": "$39",
