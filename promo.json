@@ -1,0 +1,32 @@
+{
+ "nota": "Promo de Navidad del Pack de Repostería. activa=false la apaga en máximo 2 minutos.",
+ "activa": false,
+ "etiqueta_lista": "promo-navidad-lista",
+ "etiqueta_precio": "promo-navidad-39",
+ "precio": "$39",
+ "valor": 39,
+ "minutos_entre_envios": [5, 8],
+ "no_entregados_seguidos_para_frenar": 3,
+ "saltar_etiquetas": ["no-molestar", "pago-ok", "pack-entregado", "revisar-pago", "foto-recibida", "escalar-humano", "equipo-interno", "bot-yunduh", "lead-yunduh"],
+ "sacar_de_flujos": ["PR01", "PR12", "PR13", "PR23", "PR24", "PR28"],
+ "dias": {
+  "2026-12-23": {
+   "desde": "10:00", "hasta": "20:00", "marca": "23 de diciembre",
+   "textos": [
+    "¡Hola! 🎄 Te escribimos de *Sazón de Origen*.\n\nHoy, 23 de diciembre, tu *Pack de Repostería* te queda en *$39* en lugar de $59, completo y con todos los regalos 🎁\n\nAprovéchalo hoy mismo 🍪\n\n👉 ¿Cómo prefieres pagar: *transferencia* u *OXXO*?\n\nSi ya no quieres recibir mensajes, escríbenos *no gracias* 🙏",
+    "¡Hola! 🎁 En *Sazón de Origen* te tenemos un regalito de Navidad.\n\nTu *Pack de Repostería* completo queda hoy, 23 de diciembre, en *$39* (antes $59), con todos los regalos incluidos 🍪\n\nEs el precio de hoy, no lo dejes pasar.\n\n👉 ¿Pagas por *transferencia* o en *OXXO*?\n\nSi prefieres que ya no te escribamos, contesta *no gracias* 🙏",
+    "¡Hola! 👋 Somos *Sazón de Origen*.\n\nVimos que te interesó tu *Pack de Repostería* y hoy, 23 de diciembre, te lo dejamos en *$39* en lugar de $59 🎄\n\nTe llega al instante por aquí mismo, con todos los regalos 🎁\n\n👉 Dinos cómo quieres pagar hoy: *transferencia* u *OXXO*\n\nSi ya no te interesa, escríbenos *no gracias* 🙏",
+    "¡Hola! 🍪 Precio navideño de hoy, 23 de diciembre:\n\nTu *Pack de Repostería* en *$39* en lugar de $59, completo y con todos los regalos 🎁\n\nPagas hoy y te llega hoy mismo por WhatsApp 📲\n\n👉 ¿Te queda mejor *transferencia* u *OXXO*?\n\n*Sazón de Origen* · Si ya no quieres mensajes, contesta *no gracias* 🙏"
+   ]
+  },
+  "2026-12-24": {
+   "desde": "09:00", "hasta": "19:00", "marca": "24 de diciembre",
+   "textos": [
+    "¡Hola! 🎄 Decidimos abrir el precio navideño un día más, y ahora sí es el último.\n\nSolo hoy, 24 de diciembre, tu *Pack de Repostería* queda en *$39*. Mañana regresa a *$59* ⏰\n\n👉 ¿Te pasamos los datos? Escríbenos *transferencia* u *OXXO*\n\nSi ya no quieres recibir mensajes, contesta *no gracias* 🙏",
+    "¡Hola! 🎁 Por ser Navidad abrimos un día más, y con este cerramos.\n\nHoy, 24 de diciembre, es el último día de tu *Pack de Repostería* en *$39* con todos los regalos. Mañana vuelve a costar *$59*.\n\n👉 ¿Pagas por *transferencia* o en *OXXO*?\n\nSi prefieres que ya no te escribamos, contesta *no gracias* 🙏",
+    "¡Hola! ⏰ Última oportunidad, ahora sí.\n\nExtendimos el precio navideño solo por hoy, 24 de diciembre: tu *Pack de Repostería* completo en *$39*. Mañana regresa a *$59* 🎄\n\n👉 Dinos cómo quieres pagar: *transferencia* u *OXXO*\n\nSi ya no te interesa, escríbenos *no gracias* 🙏",
+    "¡Hola! 🍪 En *Sazón de Origen* alargamos la promo un día más por Navidad, y hoy se termina.\n\nTu *Pack de Repostería* en *$39* solo hoy, 24 de diciembre. Desde mañana, *$59* otra vez 🎁\n\n👉 ¿Te queda mejor *transferencia* u *OXXO*?\n\nSi ya no quieres mensajes, contesta *no gracias* 🙏"
+   ]
+  }
+ }
+}

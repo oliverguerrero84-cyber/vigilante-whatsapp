@@ -32,6 +32,8 @@ from pathlib import Path
 
 import requests
 
+import promo
+
 AQUI = Path(__file__).resolve().parent
 CFG = json.loads((AQUI / "config.json").read_text(encoding="utf-8"))
 ESTADO = AQUI / "estado" / "estado.json"
@@ -109,9 +111,9 @@ def datos_ya_enviados(salientes):
         marca in (m.get("body") or "") for m in salientes for marca in CFG["marcas_datos"])
 
 
-def llenar(textos):
+def llenar(textos, precio=None):
     """Pone los custom values de GHL en los textos. El resultado nunca se escribe en el registro."""
-    v = valores()
+    v = dict(valores(), **({"pack_precio": precio} if precio else {}))
     salida = []
     for t in textos:
         t = re.sub(r"\{\{\s*custom_values\.(\w+)\s*\}\}", lambda m: v[m.group(1)], t)
@@ -138,7 +140,7 @@ def dar_bienvenida(cid, primero, ref):
     log(f"  {ref} meter a PR28: {requests.post(f'{B}/contacts/{cid}/workflow/{pr28}', headers=H7, json={}, timeout=30).status_code}")
 
 
-def revisar_datos(cid, ms, estado, ahora, ref):
+def revisar_datos(cid, ms, estado, ahora, ref, precio=None):
     """Si el bot prometió los datos de pago y no han salido en MIN_DATOS minutos, los manda."""
     for i, m in enumerate(ms):   # ms va del más nuevo al más viejo
         if m.get("direction") == "outbound" and any(f in (m.get("body") or "") for f in CFG["frases_datos"]):
@@ -147,6 +149,8 @@ def revisar_datos(cid, ms, estado, ahora, ref):
         return
     if huella(m["id"]) in estado["datos"] or (ahora - fecha(m)).total_seconds() / 60 < MIN_DATOS:
         return
+    if (ahora - fecha(m)).total_seconds() / 60 > VENTANA_MIN:
+        return   # promesa vieja en una plática que revivió (por ejemplo, con la promo): no se manda nada
     # Lo que salió después de la frase, o hasta 1 min antes (por si GHL registra los datos unos segundos antes).
     despues = [x for x in ms if x.get("direction") == "outbound" and (fecha(x) - fecha(m)).total_seconds() > -60]
     if datos_ya_enviados(despues):
@@ -163,7 +167,7 @@ def revisar_datos(cid, ms, estado, ahora, ref):
         f"y no han salido; van {metodo}")
     if not ENVIAR:
         return
-    textos = llenar(textos)
+    textos = llenar(textos, precio)
     pr02 = id_workflow(CFG["pr02_prefijo"])
     log(f"  {ref} sacar de PR02: {requests.delete(f'{B}/contacts/{cid}/workflow/{pr02}', headers=H7, timeout=30).status_code}")
     for n, t in enumerate(textos):
@@ -206,7 +210,8 @@ def revisar(c, estado, ahora):
                 estado["bienvenidas"].append(huella(cid))
         return
 
-    revisar_datos(cid, ms, estado, ahora, ref)
+    precio = promo.CFG["precio"] if promo.CFG["etiqueta_precio"] in (c.get("tags") or []) else None
+    revisar_datos(cid, ms, estado, ahora, ref, precio)
 
     ultimo = ms[0]
     if ultimo.get("direction") != "inbound":
@@ -232,7 +237,7 @@ def main():
     for k in ("avisados", "bienvenidas", "datos"):
         estado.setdefault(k, [])
     ahora = datetime.datetime.now(datetime.timezone.utc)
-    convs = get(f"{B}/conversations/search", locationId=LOC, limit=40, sort="desc",
+    convs = get(f"{B}/conversations/search", locationId=LOC, limit=100, sort="desc",
                 sortBy="last_message_date")["conversations"]
     errores = 0
     for c in convs:
@@ -260,3 +265,8 @@ if __name__ == "__main__":
     except Exception as e:   # que una falla de red no tumbe el bucle
         codigo = getattr(getattr(e, "response", None), "status_code", "")
         log(f"ERROR general: {type(e).__name__} {codigo}")
+    try:   # aparte: una falla de la promo no toca la vigilancia
+        promo.paso(sys.modules[__name__])
+    except Exception as e:
+        codigo = getattr(getattr(e, "response", None), "status_code", "")
+        log(f"ERROR en la promo: {type(e).__name__} {codigo}")
