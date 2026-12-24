@@ -70,7 +70,9 @@
 },
 "siguiente": 1798077926.1445947,
 "detenida": false,
-"valor_puesto": [],
+"valor_puesto": [
+"4f8d47768fa15f15"
+],
 "avisado_fin": [],
 "cerrada": false,
 "hoy": "2026-12-23"
