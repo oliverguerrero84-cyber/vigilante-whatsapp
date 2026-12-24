@@ -110,10 +110,12 @@
 "b85418fd504ddd41": "enviado",
 "f8cdfb0b6f76ec78": "enviado",
 "d0be1383462b589f": "enviado",
-"64e23da6998feb9c": "enviado"
+"64e23da6998feb9c": "enviado",
+"221f8bfe201fdc55": "saltado",
+"3fd4137bd255b96e": "enviado"
 }
 },
-"siguiente": 1798144114.431133,
+"siguiente": 1798144562.597357,
 "detenida": false,
 "valor_puesto": [
 "4f8d47768fa15f15"
